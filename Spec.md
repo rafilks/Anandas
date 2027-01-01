@@ -95,3 +95,4 @@ Entrega: faça edição pontual no index.html mantendo o layout praiano e todas 
 - **v1.5:** Adicionado cartão **Evangelho do Dia** (Liturgia Diária Católica) no cabeçalho no lugar dos voos, com capítulo/versículos, frase central em destaque e modal para leitura completa.
 - **v1.6:** Adicionado tour guiado interativo **Como usar** (6 passos com navegação entre abas), exibido automaticamente apenas na primeira visita de cada navegador (`anandas_natal_2027_tour_seen_v1`).
 - **v1.7:** Corrigido bug de voto múltiplo nos passeios — agora cada aparelho tem toggle **Votar / Votado** único salvo em `localStorage` (`anandas_natal_2027_voted_v1`), evitando soma infinita.
+- **v1.8:** Adicionado **Feed de Atividades & Eventos em Natal, RN** na tela Início com links diretos para agendas oficiais (Visite Natal, Sympla Natal, Visit RN, Mapa Cultural), eventos recorrentes/destaques de maio e formulário colaborativo salvo na Planilha Google (`state.activities`).
