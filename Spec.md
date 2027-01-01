@@ -58,6 +58,10 @@ Documento vivo de referência do aplicativo **Anandas em Natal 2027**. Use este 
 
 ## 4. Integrações Externas (sem chave de API)
 - **Clima:** Open-Meteo HTTPS público (`latitude=-5.7945`, `longitude=-35.2110`, `forecast_days=16`, `timezone=America/Fortaleza`). Exibe o clima atual até maio e passa a mostrar os dias da viagem automaticamente quando entrarem na janela de 16 dias.
+- **Liturgia Diária Católica (Evangelho do Dia no cabeçalho):**
+  - Substitui a informação redundante dos voos no banner principal.
+  - Consulta automática via APIs públicas CORS: `https://liturgia.up.railway.app/v2/` (principal) com fallback para `https://api-liturgia-diaria.vercel.app/` (CNBB) e fallback local de `01/01/2027` (`Lc 2,16-21`).
+  - Exibe capítulo/intervalo de versículos, celebração litúrgica, frase central destacada e modal para ler a passagem completa.
 - **Monitoramento de voos (links diretos nos cartões de voo):**
   - AD2400: `https://www.flightradar24.com/data/flights/ad2400` e `https://pt.flightaware.com/live/flight/AZU2400`
   - AD2401: `https://www.flightradar24.com/data/flights/ad2401` e `https://pt.flightaware.com/live/flight/AZU2401`
@@ -88,3 +92,6 @@ Entrega: faça edição pontual no index.html mantendo o layout praiano e todas 
 - **v1.2:** Lucas e Lais removidos da divisão de gastos e acerto de contas (`ADULTS`); removidos todos os avisos sobre `jun/27` após a viagem.
 - **v1.3:** Adicionados links diretos de monitoramento de voo (Flightradar24 e FlightAware) para `AD2400` e `AD2401`.
 - **v1.4:** Removido o aviso de parcelas importadas da aba **Passagens**.
+- **v1.5:** Adicionado cartão **Evangelho do Dia** (Liturgia Diária Católica) no cabeçalho no lugar dos voos, com capítulo/versículos, frase central em destaque e modal para leitura completa.
+- **v1.6:** Adicionado tour guiado interativo **Como usar** (6 passos com navegação entre abas), exibido automaticamente apenas na primeira visita de cada navegador (`anandas_natal_2027_tour_seen_v1`).
+- **v1.7:** Corrigido bug de voto múltiplo nos passeios — agora cada aparelho tem toggle **Votar / Votado** único salvo em `localStorage` (`anandas_natal_2027_voted_v1`), evitando soma infinita.
