@@ -96,3 +96,6 @@ Entrega: faça edição pontual no index.html mantendo o layout praiano e todas 
 - **v1.6:** Adicionado tour guiado interativo **Como usar** (6 passos com navegação entre abas), exibido automaticamente apenas na primeira visita de cada navegador (`anandas_natal_2027_tour_seen_v1`).
 - **v1.7:** Corrigido bug de voto múltiplo nos passeios — agora cada aparelho tem toggle **Votar / Votado** único salvo em `localStorage` (`anandas_natal_2027_voted_v1`), evitando soma infinita.
 - **v1.8:** Adicionado **Feed de Atividades & Eventos em Natal, RN** na tela Início com links diretos para agendas oficiais (Visite Natal, Sympla Natal, Visit RN, Mapa Cultural), eventos recorrentes/destaques de maio e formulário colaborativo salvo na Planilha Google (`state.activities`).
+- **v1.9:** Adicionado **Hub de Cotação de Veículos — Natal (NAT)** na tela Início com atalhos diretos para Rentcars, Rentalcars, Localiza, Movida, Unidas e Foco, além de quadro comparativo colaborativo (`state.carQuotes`) ordenado pelo menor preço, com cálculo automático de diária (÷7) e valor por adulto (÷12).
+- **v1.10:** Ajustado o hub **Cotação de Veículos** para ser apenas informativo (removida a divisão de custo por adulto; exibe apenas **Total 7 dias** e **Por diária**).
+- **v1.11:** Removido o **Feed de Atividades & Eventos** da tela Início para reduzir o scroll e manter a home enxuta.
