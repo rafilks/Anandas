@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anandas em Natal 2027</title>
+  <!-- Google Analytics 4 -->
+  <script>
+    const GA4_MEASUREMENT_ID = 'G-KQW710Z0EM';
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (GA4_MEASUREMENT_ID && !GA4_MEASUREMENT_ID.includes('XXXX')) {
+      const gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_MEASUREMENT_ID)}`;
+      document.head.appendChild(gaScript);
+      gtag('js', new Date());
+      gtag('config', GA4_MEASUREMENT_ID, { send_page_view: false });
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -1497,19 +1511,53 @@ function doPost(e) {
       if (window.lucide) lucide.createIcons();
     }
 
-    function openTour() {
+    const TAB_LABELS = {
+      inicio: 'Início',
+      passagens: 'Passagens',
+      passeios: 'Passeios',
+      gastos: 'Gastos',
+      cardapio: 'Cardápio',
+      escala: 'Escala',
+      diario: 'Diário'
+    };
+
+    function isAnalyticsEnabled() {
+      return typeof GA4_MEASUREMENT_ID === 'string'
+        && GA4_MEASUREMENT_ID.startsWith('G-')
+        && !GA4_MEASUREMENT_ID.includes('XXXX')
+        && typeof window.gtag === 'function';
+    }
+
+    function trackEvent(eventName, params = {}) {
+      if (!isAnalyticsEnabled()) return;
+      window.gtag('event', eventName, params);
+    }
+
+    function trackPageView(tab) {
+      const label = TAB_LABELS[tab] || tab;
+      trackEvent('page_view', {
+        page_title: `Anandas • ${label}`,
+        page_path: `/${tab}`,
+        tab_name: tab
+      });
+    }
+
+    function openTour(auto = false) {
       currentTourStep = 0;
       document.getElementById('tour-modal').classList.remove('hidden');
       renderTourStep();
+      trackEvent('tour_open', { auto });
     }
 
-    function closeTour() {
+    function closeTour(completed = false) {
       document.getElementById('tour-modal').classList.add('hidden');
       try { localStorage.setItem(TOUR_SEEN_KEY, '1'); } catch (e) {}
+      trackEvent(completed ? 'tour_complete' : 'tour_skip', { step: currentTourStep + 1 });
     }
 
     // ==================== NAVIGATION ====================
     function switchTab(tab) {
+      const prevTab = activeTab;
       activeTab = tab;
       document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
       document.getElementById(`view-${tab}`).classList.remove('hidden');
@@ -1527,6 +1575,7 @@ function doPost(e) {
       if (tab === 'passagens') renderPassagensChart();
       if (tab === 'gastos') renderExpensesChart();
       if (window.lucide) lucide.createIcons();
+      if (tab !== prevTab) trackPageView(tab);
     }
 
     // ==================== RENDER: INÍCIO ====================
@@ -1749,6 +1798,7 @@ function doPost(e) {
     }
 
     function exportPaymentsCSV() {
+      trackEvent('export_csv', { type: 'passagens' });
       const header = ['Viajante', ...MONTHS, 'Pago (R$)', 'Falta (R$)'];
       const rows = TRAVELERS.map(p => {
         let cnt = 0;
@@ -2115,11 +2165,12 @@ function doPost(e) {
       initForms();
       updateCountdown();
       renderAll();
+      trackPageView(activeTab);
       fetchWeather();
       fetchGospel(false);
       try {
         if (!localStorage.getItem(TOUR_SEEN_KEY)) {
-          setTimeout(openTour, 600);
+          setTimeout(() => openTour(true), 600);
         }
       } catch (e) {}
       if (syncConfig.url) {
@@ -2127,6 +2178,18 @@ function doPost(e) {
       } else {
         setSyncBadge('local', 'Nuvem: Local');
       }
+
+      // External links tracking (voos, locadoras, links de cotações)
+      document.addEventListener('click', e => {
+        const link = e.target.closest('a[target="_blank"]');
+        if (!link) return;
+        let domain = '';
+        try { domain = new URL(link.href).hostname; } catch (err) {}
+        trackEvent('external_link_click', {
+          link_domain: domain,
+          link_text: (link.textContent || '').trim().slice(0, 60)
+        });
+      });
 
       // Tabs
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -2139,6 +2202,7 @@ function doPost(e) {
       // Weather refresh
       document.getElementById('btn-refresh-weather').addEventListener('click', () => {
         fetchWeather();
+        trackEvent('weather_refresh');
         showToast('Atualizando tempo...');
       });
 
@@ -2152,6 +2216,7 @@ function doPost(e) {
         input.value = '';
         saveState();
         renderInicio();
+        trackEvent('todo_add');
         showToast('Pendência adicionada!');
       });
 
@@ -2163,6 +2228,7 @@ function doPost(e) {
           item.done = e.target.checked;
           saveState();
           renderInicio();
+          trackEvent('todo_toggle', { done: item.done });
         }
       });
 
@@ -2172,6 +2238,7 @@ function doPost(e) {
         state.todos = state.todos.filter(t => t.id !== btn.dataset.todoDel);
         saveState();
         renderInicio();
+        trackEvent('todo_delete');
         showToast('Item removido');
       });
 
@@ -2184,6 +2251,7 @@ function doPost(e) {
           saveState();
           renderPassagens();
           renderInicio();
+          trackEvent('tickets_reset');
           showToast('Planilha restaurada!');
         });
       });
@@ -2198,6 +2266,7 @@ function doPost(e) {
         saveState();
         renderPassagens();
         renderInicio();
+        trackEvent('ticket_toggle', { mode: 'single', month: m, paid: state.payments[p][m] });
       });
 
       document.getElementById('pass-thead-row').addEventListener('click', e => {
@@ -2212,12 +2281,21 @@ function doPost(e) {
         saveState();
         renderPassagens();
         renderInicio();
+        trackEvent('ticket_toggle', { mode: 'month', month: m, paid: !allPaid });
         showToast(`${m}: ${allPaid ? 'desmarcado' : 'marcado'} para todos!`);
       });
 
       // Passeios
-      document.getElementById('tour-view-list').addEventListener('click', () => { tourViewMode = 'list'; renderPasseios(); });
-      document.getElementById('tour-view-itin').addEventListener('click', () => { tourViewMode = 'itin'; renderPasseios(); });
+      document.getElementById('tour-view-list').addEventListener('click', () => {
+        tourViewMode = 'list';
+        renderPasseios();
+        trackEvent('tours_view_change', { view: 'list' });
+      });
+      document.getElementById('tour-view-itin').addEventListener('click', () => {
+        tourViewMode = 'itin';
+        renderPasseios();
+        trackEvent('tours_view_change', { view: 'itin' });
+      });
       document.getElementById('btn-toggle-tour-form').addEventListener('click', () => {
         document.getElementById('form-tour').classList.toggle('hidden');
       });
@@ -2228,12 +2306,13 @@ function doPost(e) {
         e.preventDefault();
         const name = document.getElementById('tour-name').value.trim();
         if (!name) return;
+        const status = document.getElementById('tour-status').value;
         state.tours.push({
           id: 'p_' + Date.now(),
           name,
           price: parseFloat(document.getElementById('tour-price').value) || 0,
           day: document.getElementById('tour-day').value,
-          status: document.getElementById('tour-status').value,
+          status,
           notes: document.getElementById('tour-notes').value.trim(),
           votes: 0
         });
@@ -2242,6 +2321,7 @@ function doPost(e) {
         saveState();
         renderPasseios();
         renderInicio();
+        trackEvent('tour_add', { status });
         showToast('Passeio adicionado!');
       });
 
@@ -2254,10 +2334,12 @@ function doPost(e) {
             if (votedTours.has(id)) {
               votedTours.delete(id);
               t.votes = Math.max(0, (t.votes || 0) - 1);
+              trackEvent('tour_vote', { action: 'remove', tour_name: t.name });
               showToast('Voto removido');
             } else {
               votedTours.add(id);
               t.votes = (t.votes || 0) + 1;
+              trackEvent('tour_vote', { action: 'add', tour_name: t.name });
               showToast('Voto registrado!');
             }
             saveVotedTours();
@@ -2272,6 +2354,7 @@ function doPost(e) {
           saveState();
           renderPasseios();
           renderInicio();
+          trackEvent('tour_delete');
           showToast('Passeio removido');
         }
       });
@@ -2279,11 +2362,22 @@ function doPost(e) {
       document.getElementById('tours-list-container').addEventListener('change', e => {
         if (e.target.dataset.tourDay) {
           const t = state.tours.find(x => x.id === e.target.dataset.tourDay);
-          if (t) { t.day = e.target.value; saveState(); renderPasseios(); }
+          if (t) {
+            t.day = e.target.value;
+            saveState();
+            renderPasseios();
+            trackEvent('tour_update', { field: 'day' });
+          }
         }
         if (e.target.dataset.tourStatus) {
           const t = state.tours.find(x => x.id === e.target.dataset.tourStatus);
-          if (t) { t.status = e.target.value; saveState(); renderPasseios(); renderInicio(); }
+          if (t) {
+            t.status = e.target.value;
+            saveState();
+            renderPasseios();
+            renderInicio();
+            trackEvent('tour_update', { field: 'status', value: t.status });
+          }
         }
       });
 
@@ -2310,6 +2404,7 @@ function doPost(e) {
         saveState();
         renderGastos();
         renderInicio();
+        trackEvent('expense_add', { category, split_count: split.length });
         showToast('Gasto registrado!');
       });
 
@@ -2320,6 +2415,7 @@ function doPost(e) {
         saveState();
         renderGastos();
         renderInicio();
+        trackEvent('expense_delete');
         showToast('Gasto excluído');
       });
 
@@ -2332,6 +2428,10 @@ function doPost(e) {
         state.menu[day][field] = e.target.value;
         saveState();
         renderInicio();
+      });
+      document.getElementById('menu-grid').addEventListener('change', e => {
+        const field = e.target.dataset.menuField;
+        if (field) trackEvent('menu_edit', { meal: field });
       });
 
       // Escala
@@ -2371,6 +2471,7 @@ function doPost(e) {
         saveState();
         renderEscala();
         renderInicio();
+        trackEvent('chore_add');
         showToast('Tarefa adicionada!');
       });
 
@@ -2379,13 +2480,20 @@ function doPost(e) {
         if (!btn) return;
         choreFilter = btn.dataset.choreFilter;
         renderEscala();
+        trackEvent('chore_filter', { filter: choreFilter });
       });
 
       document.getElementById('chores-list').addEventListener('change', e => {
         const id = e.target.dataset.choreToggle;
         if (!id) return;
         const c = state.chores.find(x => x.id === id);
-        if (c) { c.done = e.target.checked; saveState(); renderEscala(); renderInicio(); }
+        if (c) {
+          c.done = e.target.checked;
+          saveState();
+          renderEscala();
+          renderInicio();
+          trackEvent('chore_toggle', { done: c.done });
+        }
       });
 
       document.getElementById('chores-list').addEventListener('click', e => {
@@ -2395,6 +2503,7 @@ function doPost(e) {
         saveState();
         renderEscala();
         renderInicio();
+        trackEvent('chore_delete');
         showToast('Tarefa removida');
       });
 
@@ -2411,6 +2520,7 @@ function doPost(e) {
         document.getElementById('diary-notes').value = '';
         saveState();
         renderDiario();
+        trackEvent('diary_add', { day });
         showToast('Registro salvo no diário!');
       });
 
@@ -2420,6 +2530,7 @@ function doPost(e) {
         state.diary = state.diary.filter(x => x.id !== btn.dataset.diaryDel);
         saveState();
         renderDiario();
+        trackEvent('diary_delete');
         showToast('Registro removido');
       });
 
@@ -2439,6 +2550,7 @@ function doPost(e) {
         document.getElementById('sync-pin-input').value = syncConfig.pin || '';
         updateSyncModalInfo();
         document.getElementById('sync-modal').classList.remove('hidden');
+        trackEvent('sync_modal_open');
       });
       document.getElementById('sync-close').addEventListener('click', () => {
         document.getElementById('sync-modal').classList.add('hidden');
@@ -2448,12 +2560,14 @@ function doPost(e) {
         syncConfig.pin = document.getElementById('sync-pin-input').value.trim();
         saveSyncConfig();
         pullFromCloud(true);
+        trackEvent('sync_pull');
       });
       document.getElementById('btn-sync-push').addEventListener('click', () => {
         syncConfig.url = document.getElementById('sync-url-input').value.trim();
         syncConfig.pin = document.getElementById('sync-pin-input').value.trim();
         saveSyncConfig();
         pushToCloud(true);
+        trackEvent('sync_push');
       });
       document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
         syncConfig = { url: '', pin: '', lastUpdated: null };
@@ -2462,6 +2576,7 @@ function doPost(e) {
         document.getElementById('sync-pin-input').value = '';
         updateSyncModalInfo();
         setSyncBadge('local', 'Nuvem: Local');
+        trackEvent('sync_disconnect');
         showToast('Desconectado da nuvem (modo local).');
       });
       document.getElementById('btn-copy-gas').addEventListener('click', () => {
@@ -2495,17 +2610,19 @@ function doPost(e) {
         document.getElementById('gospel-modal-text').textContent = currentGospel.text || '';
         document.getElementById('gospel-modal-source').textContent = currentGospel.source || '';
         document.getElementById('gospel-modal').classList.remove('hidden');
+        trackEvent('gospel_open', { ref: currentGospel.ref || '' });
       });
       document.getElementById('gospel-close').addEventListener('click', () => {
         document.getElementById('gospel-modal').classList.add('hidden');
       });
       document.getElementById('btn-refresh-gospel').addEventListener('click', () => {
         fetchGospel(true);
+        trackEvent('gospel_refresh');
       });
 
       // Guided Tour modal
-      document.getElementById('btn-open-tour').addEventListener('click', openTour);
-      document.getElementById('tour-skip').addEventListener('click', closeTour);
+      document.getElementById('btn-open-tour').addEventListener('click', () => openTour(false));
+      document.getElementById('tour-skip').addEventListener('click', () => closeTour(false));
       document.getElementById('tour-prev').addEventListener('click', () => {
         if (currentTourStep > 0) {
           currentTourStep--;
@@ -2517,7 +2634,7 @@ function doPost(e) {
           currentTourStep++;
           renderTourStep();
         } else {
-          closeTour();
+          closeTour(true);
         }
       });
 
@@ -2525,6 +2642,7 @@ function doPost(e) {
       document.getElementById('btn-toggle-car-form').addEventListener('click', () => {
         const f = document.getElementById('form-car-quote');
         f.classList.toggle('hidden');
+        if (!f.classList.contains('hidden')) trackEvent('car_quote_form_open');
         const dateEl = document.getElementById('car-date');
         if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
       });
@@ -2553,6 +2671,7 @@ function doPost(e) {
         e.target.classList.add('hidden');
         saveState();
         renderInicio();
+        trackEvent('car_quote_add', { company });
         showToast('Cotação adicionada!');
       });
       document.getElementById('car-quotes-list').addEventListener('click', e => {
@@ -2561,12 +2680,14 @@ function doPost(e) {
         state.carQuotes = (state.carQuotes || []).filter(x => x.id !== delBtn.dataset.carDel);
         saveState();
         renderInicio();
+        trackEvent('car_quote_delete');
         showToast('Cotação removida');
       });
 
       // Backup modal
       document.getElementById('btn-open-backup').addEventListener('click', () => {
         document.getElementById('backup-modal').classList.remove('hidden');
+        trackEvent('backup_modal_open');
       });
       document.getElementById('backup-close').addEventListener('click', () => {
         document.getElementById('backup-modal').classList.add('hidden');
@@ -2579,6 +2700,7 @@ function doPost(e) {
         a.download = 'anandas-natal-2027-backup.json';
         a.click();
         URL.revokeObjectURL(url);
+        trackEvent('backup_export');
         showToast('Backup baixado!');
       });
       document.getElementById('input-import-json').addEventListener('change', e => {
@@ -2593,6 +2715,7 @@ function doPost(e) {
             saveState();
             renderAll();
             document.getElementById('backup-modal').classList.add('hidden');
+            trackEvent('backup_import');
             showToast('Backup importado com sucesso!');
           } catch (err) {
             showToast('Arquivo JSON inválido.');
@@ -2607,6 +2730,7 @@ function doPost(e) {
           state = buildDefaultState();
           saveState();
           renderAll();
+          trackEvent('app_reset');
           showToast('Tudo restaurado!');
         });
       });
