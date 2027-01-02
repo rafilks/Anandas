@@ -65,6 +65,7 @@ Documento vivo de referência do aplicativo **Anandas em Natal 2027**. Use este 
 - **Monitoramento de voos (links diretos nos cartões de voo):**
   - AD2400: `https://www.flightradar24.com/data/flights/ad2400` e `https://pt.flightaware.com/live/flight/AZU2400`
   - AD2401: `https://www.flightradar24.com/data/flights/ad2401` e `https://pt.flightaware.com/live/flight/AZU2401`
+- **Analytics (Google Analytics 4):** Configurado via `GA4_MEASUREMENT_ID` no `<head>` do `index.html` (ativo quando preenchido com ID `G-...` válido), medindo `page_view` por aba (`switchTab`) e eventos de uso das funcionalidades (`trackEvent`).
 
 ## 5. O Que NÃO Deve Aparecer no App
 - Custos de compra/aquisição de milhas (aba `Variaveis` da planilha original).
@@ -99,3 +100,4 @@ Entrega: faça edição pontual no index.html mantendo o layout praiano e todas 
 - **v1.9:** Adicionado **Hub de Cotação de Veículos — Natal (NAT)** na tela Início com atalhos diretos para Rentcars, Rentalcars, Localiza, Movida, Unidas e Foco, além de quadro comparativo colaborativo (`state.carQuotes`) ordenado pelo menor preço, com cálculo automático de diária (÷7) e valor por adulto (÷12).
 - **v1.10:** Ajustado o hub **Cotação de Veículos** para ser apenas informativo (removida a divisão de custo por adulto; exibe apenas **Total 7 dias** e **Por diária**).
 - **v1.11:** Removido o **Feed de Atividades & Eventos** da tela Início para reduzir o scroll e manter a home enxuta.
+- **v1.12:** Adicionada instrumentação de **Google Analytics 4 (GA4)** via `GA4_MEASUREMENT_ID`, medindo visualização de abas (`page_view`) e eventos de funcionalidades (`trackEvent`).
