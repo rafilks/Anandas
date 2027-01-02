@@ -252,7 +252,7 @@
         </button>
       </div>
       <div id="gospel-modal-quote" class="mb-4 p-3 rounded-xl bg-sun-100/70 border-l-4 border-sun-500 text-sm italic font-medium text-ocean-900"></div>
-      <p id="gospel-modal-text" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+      <p id="gospel-modal-text" class="text-[15px] text-slate-700 leading-7 whitespace-pre-line"></p>
       <p id="gospel-modal-source" class="text-[11px] text-slate-400 mt-4 pt-3 border-t border-sand-200"></p>
     </div>
   </div>
@@ -1344,9 +1344,68 @@ function doPost(e) {
     };
     let currentGospel = { ...DEFAULT_GOSPEL };
 
-    function extractCentralQuote(fullText) {
+    function extractVerseNumbersFromRef(ref) {
+      const verses = new Set();
+      if (!ref) return verses;
+      String(ref).split(';').forEach(part => {
+        const commaIdx = part.indexOf(',');
+        const versePart = commaIdx >= 0 ? part.slice(commaIdx + 1) : part;
+        const tokens = versePart.match(/\d+\s*-\s*\d+|\d+/g) || [];
+        tokens.forEach(tok => {
+          if (tok.includes('-')) {
+            const [a, b] = tok.split('-').map(n => parseInt(n.trim(), 10));
+            if (a > 0 && b >= a && b - a <= 150) {
+              for (let v = a; v <= b; v++) verses.add(v);
+            }
+          } else {
+            const v = parseInt(tok, 10);
+            if (v > 0 && v <= 200) verses.add(v);
+          }
+        });
+      });
+      return verses;
+    }
+
+    function stripVerseNumbers(fullText, ref = '') {
       if (!fullText) return '';
-      const clean = String(fullText).replace(/\s+/g, ' ').trim();
+      const refVerses = extractVerseNumbersFromRef(ref);
+      let cleaned = String(fullText)
+        // Glued verse numbers like "19Este" or "fariseus 25e" or "tu?”20João"
+        .replace(/(^|[\s“"«(\[—–-]|[.!?:;,”"»)])(\d{1,3})(?=[A-Za-zÀ-ÿ“"«])/g, (_, pre) => {
+          return /[.!?:;,”"»)]/.test(pre) ? `${pre} ` : pre;
+        });
+      if (refVerses.size > 0) {
+        cleaned = cleaned.replace(/(^|[\s“"«(\[—–-])(\d{1,3})\s+(?=[A-Za-zÀ-ÿ“"«])/g, (m, pre, num) => {
+          return refVerses.has(parseInt(num, 10)) ? pre : m;
+        });
+      }
+      return cleaned.replace(/\s+/g, ' ').trim();
+    }
+
+    function formatGospelHtml(fullText, ref = '') {
+      if (!fullText) return '';
+      const refVerses = extractVerseNumbersFromRef(ref);
+      const makeBadge = num =>
+        `<sup class="inline-block font-sans text-[10px] font-extrabold text-ocean-700 bg-ocean-100/80 border border-ocean-200/70 rounded px-1 py-[1px] mr-1 align-super leading-none select-none">${num}</sup>`;
+
+      let html = escapeHtml(String(fullText).trim());
+      // 1. Glued verse numbers (e.g. "19Este", "25e perguntaram", "tu?”20João")
+      html = html.replace(/(^|[\s“"«(\[—–-]|[.!?:;,”"»)]|&quot;|&laquo;|&raquo;)(\d{1,3})(?=[A-Za-zÀ-ÿ“"«]|&quot;|&laquo;)/g, (_, pre, num) => {
+        const needsSpace = /[.!?:;,”"»)]|&quot;|&raquo;/.test(pre);
+        return `${pre}${needsSpace ? ' ' : ''}${makeBadge(num)}`;
+      });
+      // 2. Spaced verse numbers matching the Gospel reference range (e.g. "16 os pastores")
+      if (refVerses.size > 0) {
+        html = html.replace(/(^|[\s“"«(\[—–-]|&quot;|&laquo;)(\d{1,3})\s+(?=[A-Za-zÀ-ÿ“"«]|&quot;|&laquo;)/g, (m, pre, num) => {
+          return refVerses.has(parseInt(num, 10)) ? `${pre}${makeBadge(num)}` : m;
+        });
+      }
+      return html;
+    }
+
+    function extractCentralQuote(fullText, ref = '') {
+      if (!fullText) return '';
+      const clean = stripVerseNumbers(fullText, ref);
       // Prefer a direct quote from Jesus if long enough and concise
       const quotes = clean.match(/["“]([^"”]{35,190})["”]/g);
       if (quotes && quotes.length) {
@@ -1388,7 +1447,7 @@ function doPost(e) {
           currentGospel = {
             ref: ev.referencia || DEFAULT_GOSPEL.ref,
             liturgy: data.liturgia || '',
-            quote: extractCentralQuote(ev.texto),
+            quote: extractCentralQuote(ev.texto, ev.referencia || DEFAULT_GOSPEL.ref),
             text: ev.texto,
             source: `Liturgia Diária • ${dd}/${mm}/${yyyy} (liturgia.up.railway.app)`
           };
@@ -1406,10 +1465,11 @@ function doPost(e) {
         const ev2 = d2.evangelho || (d2.readings && d2.readings.evangelho);
         if (ev2 && (ev2.texto || ev2.text)) {
           const txt = ev2.texto || ev2.text;
+          const ref2 = ev2.referencia || ev2.reference || DEFAULT_GOSPEL.ref;
           currentGospel = {
-            ref: ev2.referencia || ev2.reference || DEFAULT_GOSPEL.ref,
+            ref: ref2,
             liturgy: d2.liturgia || d2.title || '',
-            quote: extractCentralQuote(txt),
+            quote: extractCentralQuote(txt, ref2),
             text: txt,
             source: `Liturgia Diária • ${dd}/${mm}/${yyyy} (CNBB)`
           };
@@ -2607,7 +2667,7 @@ function doPost(e) {
         document.getElementById('gospel-modal-ref').textContent = `Evangelho • ${currentGospel.ref}`;
         document.getElementById('gospel-modal-liturgy').textContent = currentGospel.liturgy || 'Liturgia do Dia';
         document.getElementById('gospel-modal-quote').textContent = `“${currentGospel.quote}”`;
-        document.getElementById('gospel-modal-text').textContent = currentGospel.text || '';
+        document.getElementById('gospel-modal-text').innerHTML = formatGospelHtml(currentGospel.text || '', currentGospel.ref);
         document.getElementById('gospel-modal-source').textContent = currentGospel.source || '';
         document.getElementById('gospel-modal').classList.remove('hidden');
         trackEvent('gospel_open', { ref: currentGospel.ref || '' });

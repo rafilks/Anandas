@@ -101,3 +101,4 @@ Entrega: faça edição pontual no index.html mantendo o layout praiano e todas 
 - **v1.10:** Ajustado o hub **Cotação de Veículos** para ser apenas informativo (removida a divisão de custo por adulto; exibe apenas **Total 7 dias** e **Por diária**).
 - **v1.11:** Removido o **Feed de Atividades & Eventos** da tela Início para reduzir o scroll e manter a home enxuta.
 - **v1.12:** Adicionada instrumentação de **Google Analytics 4 (GA4)** via `GA4_MEASUREMENT_ID`, medindo visualização de abas (`page_view`) e eventos de funcionalidades (`trackEvent`).
+- **v1.13:** Corrigida a formatação dos versículos na **Liturgia Diária (Evangelho do Dia)** — números de versículos grudados no texto agora são separados e destacados em sobrescrito estilo bíblico, além de removidos da frase em destaque (`extractCentralQuote`).
