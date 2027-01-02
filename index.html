@@ -565,66 +565,58 @@
         </div>
       </div>
 
-      <!-- Feed de Atividades & Eventos na Região -->
+      <!-- Hub de Cotação de Veículos -->
       <div class="bg-white rounded-2xl p-5 border border-sand-200 shadow-xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-2">
-            <div class="p-1.5 rounded-lg bg-ocean-100 text-ocean-700">
-              <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+            <div class="p-1.5 rounded-lg bg-lagoon-100 text-lagoon-700">
+              <i data-lucide="car" class="w-4 h-4"></i>
             </div>
             <div>
-              <h2 class="font-bold text-base text-ocean-900">Feed de Atividades & Eventos em Natal, RN</h2>
-              <p class="text-xs text-slate-500">Programação da região e dicas compartilhadas pelo grupo. A agenda detalhada de maio aparece mais perto da viagem.</p>
+              <h2 class="font-bold text-base text-ocean-900">Cotação de Veículos — Natal (NAT)</h2>
+              <p class="text-xs text-slate-500">Período: 22 a 29/05/2027 (7 diárias). Referência informativa das opções de locação em Natal.</p>
             </div>
           </div>
-          <button type="button" id="btn-toggle-activity-form" class="px-3.5 py-2 rounded-xl bg-ocean-50 hover:bg-ocean-100 text-ocean-800 border border-ocean-200 text-xs font-bold inline-flex items-center gap-1.5 self-start sm:self-auto transition">
+          <button type="button" id="btn-toggle-car-form" class="px-3.5 py-2 rounded-xl bg-lagoon-50 hover:bg-lagoon-100 text-lagoon-800 border border-lagoon-200 text-xs font-bold inline-flex items-center gap-1.5 self-start sm:self-auto transition">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            Adicionar evento
+            Adicionar cotação
           </button>
         </div>
 
-        <!-- Quick Live Portal Links -->
+        <!-- Quick Quote Portals -->
         <div class="flex flex-wrap gap-2">
-          <a href="https://visit.natal.br/agenda" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-ocean-700 hover:bg-ocean-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Visite Natal (Agenda)
+          <a href="https://www.rentcars.com/pt-br/aeroportos/brasil/nat-natal-rio-grande-do-norte" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-ocean-700 hover:bg-ocean-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Rentcars (NAT)
           </a>
-          <a href="https://www.sympla.com.br/eventos?city=natal-rn" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-lagoon-600 hover:bg-lagoon-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Sympla Natal
+          <a href="https://www.rentalcars.com/br/airport/br/nat/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-lagoon-600 hover:bg-lagoon-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Rentalcars (NAT)
           </a>
-          <a href="https://www.visitrn.com/pt/eventos" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-ocean-900 border border-sand-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="map" class="w-3.5 h-3.5"></i> Visit RN
-          </a>
-          <a href="https://mapacultural.natal.rn.gov.br/projetos/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-ocean-900 border border-sand-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="music" class="w-3.5 h-3.5"></i> Mapa Cultural
-          </a>
+          <a href="https://www.localiza.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-ocean-900 border border-sand-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">Localiza</a>
+          <a href="https://www.movida.com.br" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-ocean-900 border border-sand-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">Movida</a>
+          <a href="https://www.unidas.com.br" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-ocean-900 border border-sand-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">Unidas</a>
+          <a href="https://www.aluguefoco.com.br" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-ocean-900 border border-sand-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">Foco</a>
         </div>
 
-        <!-- Add Activity Form -->
-        <form id="form-activity" class="hidden p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-3">
+        <!-- Add Quote Form -->
+        <form id="form-car-quote" class="hidden p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <input type="text" id="act-title" required placeholder="Nome do evento ou atividade" class="sm:col-span-2 px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
-            <input type="text" id="act-date" placeholder="Data (ex.: 23/05 ou Toda quinta)" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
+            <input type="text" id="car-company" required placeholder="Locadora (ex.: Localiza, Movida, Van)" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
+            <input type="text" id="car-category" required placeholder="Categoria (ex.: Hatch, SUV 7 lug., Van)" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
+            <input type="number" id="car-qty" min="1" step="1" value="1" placeholder="Qtd. veículos" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <input type="text" id="act-place" placeholder="Local / Bairro" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
-            <select id="act-tag" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
-              <option value="Cultura">Cultura</option>
-              <option value="Música">Música</option>
-              <option value="Gastronomia">Gastronomia</option>
-              <option value="Religioso">Religioso</option>
-              <option value="Esporte">Esporte</option>
-              <option value="Família">Família</option>
-            </select>
-            <input type="url" id="act-url" placeholder="Link opcional (https://...)" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
+            <input type="number" id="car-total" required min="1" step="0.01" placeholder="Valor total 7 dias (R$)" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
+            <input type="date" id="car-date" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
+            <input type="url" id="car-url" placeholder="Link da cotação (opcional)" class="px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
           </div>
-          <input type="text" id="act-desc" placeholder="Breve descrição ou dica" class="w-full px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
+          <input type="text" id="car-notes" placeholder="Observações (ex.: seguro incluso, km livre, ar-condicionado, retirada no aeroporto)" class="w-full px-3 py-2 rounded-xl border border-sand-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500" />
           <div class="flex justify-end gap-2">
-            <button type="button" id="btn-cancel-activity" class="px-3.5 py-1.5 rounded-xl bg-white border border-sand-200 text-slate-700 text-xs font-semibold">Cancelar</button>
-            <button type="submit" class="px-4 py-1.5 rounded-xl bg-ocean-700 hover:bg-ocean-800 text-white text-xs font-semibold">Publicar no feed</button>
+            <button type="button" id="btn-cancel-car-quote" class="px-3.5 py-1.5 rounded-xl bg-white border border-sand-200 text-slate-700 text-xs font-semibold">Cancelar</button>
+            <button type="submit" class="px-4 py-1.5 rounded-xl bg-lagoon-600 hover:bg-lagoon-700 text-white text-xs font-semibold">Salvar cotação</button>
           </div>
         </form>
 
-        <div id="activities-feed-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div id="car-quotes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
     </section>
 
@@ -1025,7 +1017,7 @@ function doPost(e) {
             ...def,
             ...data.state,
             menu: { ...def.menu, ...(data.state.menu || {}) },
-            activities: Array.isArray(data.state.activities) ? data.state.activities : def.activities
+            carQuotes: Array.isArray(data.state.carQuotes) ? data.state.carQuotes : []
           };
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
           syncConfig.lastUpdated = data.updatedAt || new Date().toISOString();
@@ -1148,44 +1140,7 @@ function doPost(e) {
         menu: buildDefaultMenu(),
         chores: [],
         diary: [],
-        activities: [
-          {
-            id: 'a1',
-            title: 'Quinta no Beco da Lama',
-            date: 'Toda quinta-feira',
-            place: 'R. Coronel Cascudo, 130 — Cidade Alta',
-            tag: 'Cultura',
-            desc: 'Tradição semanal do Centro Histórico de Natal com música, arte urbana e gastronomia regional.',
-            url: 'https://visit.natal.br/agenda'
-          },
-          {
-            id: 'a2',
-            title: 'Segunda de Vagabundo',
-            date: 'Toda segunda-feira',
-            place: 'R. Pereira Simões, 43-B — Rocas',
-            tag: 'Música',
-            desc: 'Roda cultural tradicional de samba e música potiguar em Natal.',
-            url: 'https://visit.natal.br/agenda'
-          },
-          {
-            id: 'a3',
-            title: 'Romaria de Santa Rita de Cássia',
-            date: '22/05/2027',
-            place: 'Santa Cruz, RN (~1h40 de Natal)',
-            tag: 'Religioso',
-            desc: 'Romaria anual ao Santuário de Santa Rita de Cássia, com uma das maiores estátuas católicas do mundo (56 m).',
-            url: 'https://www.visitrn.com/pt/eventos'
-          },
-          {
-            id: 'a4',
-            title: 'Maratona Internacional do Natal',
-            date: 'Maio (confirmar data)',
-            place: 'Praia do Forte — Natal, RN',
-            tag: 'Esporte',
-            desc: 'Provas tradicionais de 5k, 10k, meia-maratona e maratona na orla de Natal.',
-            url: 'https://www.visitrn.com/pt/eventos'
-          }
-        ]
+        carQuotes: []
       };
     }
 
@@ -1209,7 +1164,7 @@ function doPost(e) {
             ...parsed,
             payments: parsed.payments || def.payments,
             menu: { ...def.menu, ...(parsed.menu || {}) },
-            activities: Array.isArray(parsed.activities) ? parsed.activities : def.activities
+            carQuotes: Array.isArray(parsed.carQuotes) ? parsed.carQuotes : []
           };
         }
       } catch (e) {
@@ -1649,41 +1604,60 @@ function doPost(e) {
         </li>
       `).join('') : `<li class="text-sm text-slate-500 text-center py-4">Tudo resolvido! Adicione novos itens acima.</li>`;
 
-      renderActivities();
+      renderCarQuotes();
       if (window.lucide) lucide.createIcons();
     }
 
-    function renderActivities() {
-      const container = document.getElementById('activities-feed-list');
+    function renderCarQuotes() {
+      const container = document.getElementById('car-quotes-list');
       if (!container) return;
-      const list = Array.isArray(state.activities) ? state.activities : [];
-      const tagStyles = {
-        Cultura: 'bg-ocean-100 text-ocean-800',
-        Música: 'bg-coral-100 text-coral-600',
-        Gastronomia: 'bg-sun-100 text-ocean-900',
-        Religioso: 'bg-lagoon-100 text-lagoon-800',
-        Esporte: 'bg-sky-100 text-sky-800',
-        Família: 'bg-sand-200 text-ocean-900'
-      };
-      container.innerHTML = list.length ? list.map(a => `
-        <div class="p-3.5 rounded-xl bg-sand-50/70 border border-sand-200 flex flex-col justify-between gap-2">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${tagStyles[a.tag] || tagStyles.Cultura}">${escapeHtml(a.tag || 'Evento')}</span>
-                <span class="text-[11px] font-semibold text-ocean-700">${escapeHtml(a.date || 'A confirmar')}</span>
+      const list = Array.isArray(state.carQuotes) ? [...state.carQuotes] : [];
+      if (!list.length) {
+        container.innerHTML = `<div class="md:col-span-2 p-4 rounded-xl bg-sand-50/70 border border-dashed border-sand-300 text-center text-xs text-slate-500">
+          Nenhuma cotação registrada ainda. Consulte nos links acima (ex.: 3 carros econômicos, 2 carros de 7 lugares ou 1 van) e clique em <strong>Adicionar cotação</strong> para comparar aqui com a família.
+        </div>`;
+        return;
+      }
+      list.sort((a, b) => Number(a.total || 0) - Number(b.total || 0));
+      const cheapest = Number(list[0].total || 0);
+
+      container.innerHTML = list.map((q, idx) => {
+        const total = Number(q.total || 0);
+        const qty = Math.max(1, parseInt(q.qty, 10) || 1);
+        const perDay = total / 7;
+        const isBest = idx === 0 && total === cheapest && list.length > 1;
+        const dateFmt = q.date ? q.date.split('-').reverse().join('/') : '';
+        return `
+          <div class="p-4 rounded-xl border ${isBest ? 'bg-lagoon-50/70 border-lagoon-300 shadow-xs' : 'bg-sand-50/70 border-sand-200'} flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-extrabold text-sm text-ocean-900">${escapeHtml(q.company)}</span>
+                    ${isBest ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-lagoon-600 text-white">Menor preço</span>` : ''}
+                  </div>
+                  <p class="text-xs font-semibold text-slate-600 mt-0.5">${qty}× ${escapeHtml(q.category)}${dateFmt ? ` • cotado em ${dateFmt}` : ''}</p>
+                </div>
+                <button type="button" data-car-del="${q.id}" class="p-1 text-slate-300 hover:text-coral-600 transition shrink-0" title="Remover cotação">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
               </div>
-              <button type="button" data-act-del="${a.id}" class="p-0.5 text-slate-300 hover:text-coral-600 transition shrink-0" title="Remover">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
+              <div class="grid grid-cols-2 gap-2 mt-3 text-center">
+                <div class="bg-white rounded-lg p-2 border border-sand-200">
+                  <div class="text-[10px] text-slate-500 uppercase font-semibold">Total 7 dias</div>
+                  <div class="text-sm font-extrabold text-ocean-900 mt-0.5">${fmtBRL(total)}</div>
+                </div>
+                <div class="bg-white rounded-lg p-2 border border-sand-200">
+                  <div class="text-[10px] text-slate-500 uppercase font-semibold">Por diária</div>
+                  <div class="text-sm font-bold text-slate-700 mt-0.5">${fmtBRL(perDay)}</div>
+                </div>
+              </div>
+              ${q.notes ? `<p class="text-xs text-slate-600 mt-2">${escapeHtml(q.notes)}</p>` : ''}
             </div>
-            <h3 class="font-bold text-sm text-ocean-900 mt-1.5">${escapeHtml(a.title)}</h3>
-            ${a.place ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(a.place)}</p>` : ''}
-            ${a.desc ? `<p class="text-xs text-slate-700 mt-1.5">${escapeHtml(a.desc)}</p>` : ''}
+            ${q.url ? `<a href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-ocean-700 hover:underline inline-flex items-center gap-1 self-start">Abrir cotação <i data-lucide="external-link" class="w-3 h-3"></i></a>` : ''}
           </div>
-          ${a.url ? `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-ocean-700 hover:underline inline-flex items-center gap-1 self-start">Ver detalhes <i data-lucide="external-link" class="w-3 h-3"></i></a>` : ''}
-        </div>
-      `).join('') : `<p class="text-sm text-slate-500 md:col-span-2 text-center py-4">Nenhuma atividade cadastrada no feed ainda.</p>`;
+        `;
+      }).join('');
     }
 
     // ==================== RENDER: PASSAGENS ====================
@@ -2547,40 +2521,47 @@ function doPost(e) {
         }
       });
 
-      // Activities Feed
-      document.getElementById('btn-toggle-activity-form').addEventListener('click', () => {
-        document.getElementById('form-activity').classList.toggle('hidden');
+      // Car Quotes Hub
+      document.getElementById('btn-toggle-car-form').addEventListener('click', () => {
+        const f = document.getElementById('form-car-quote');
+        f.classList.toggle('hidden');
+        const dateEl = document.getElementById('car-date');
+        if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
       });
-      document.getElementById('btn-cancel-activity').addEventListener('click', () => {
-        document.getElementById('form-activity').classList.add('hidden');
+      document.getElementById('btn-cancel-car-quote').addEventListener('click', () => {
+        document.getElementById('form-car-quote').classList.add('hidden');
       });
-      document.getElementById('form-activity').addEventListener('submit', e => {
+      document.getElementById('form-car-quote').addEventListener('submit', e => {
         e.preventDefault();
-        const title = document.getElementById('act-title').value.trim();
-        if (!title) return;
-        if (!Array.isArray(state.activities)) state.activities = [];
-        state.activities.unshift({
-          id: 'a_' + Date.now(),
-          title,
-          date: document.getElementById('act-date').value.trim() || 'A confirmar',
-          place: document.getElementById('act-place').value.trim(),
-          tag: document.getElementById('act-tag').value,
-          url: document.getElementById('act-url').value.trim(),
-          desc: document.getElementById('act-desc').value.trim()
+        const company = document.getElementById('car-company').value.trim();
+        const category = document.getElementById('car-category').value.trim();
+        const total = parseFloat(document.getElementById('car-total').value);
+        if (!company || !category || !total || total <= 0) return;
+        if (!Array.isArray(state.carQuotes)) state.carQuotes = [];
+        state.carQuotes.push({
+          id: 'q_' + Date.now(),
+          company,
+          category,
+          qty: Math.max(1, parseInt(document.getElementById('car-qty').value, 10) || 1),
+          total,
+          date: document.getElementById('car-date').value || new Date().toISOString().slice(0, 10),
+          url: document.getElementById('car-url').value.trim(),
+          notes: document.getElementById('car-notes').value.trim()
         });
         e.target.reset();
+        document.getElementById('car-qty').value = '1';
         e.target.classList.add('hidden');
         saveState();
         renderInicio();
-        showToast('Atividade adicionada ao feed!');
+        showToast('Cotação adicionada!');
       });
-      document.getElementById('activities-feed-list').addEventListener('click', e => {
-        const delBtn = e.target.closest('[data-act-del]');
+      document.getElementById('car-quotes-list').addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-car-del]');
         if (!delBtn) return;
-        state.activities = (state.activities || []).filter(x => x.id !== delBtn.dataset.actDel);
+        state.carQuotes = (state.carQuotes || []).filter(x => x.id !== delBtn.dataset.carDel);
         saveState();
         renderInicio();
-        showToast('Atividade removida');
+        showToast('Cotação removida');
       });
 
       // Backup modal
